@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      scroll-behavior: smooth;
+      background: linear-gradient(-45deg, #1d4ed8, #9333ea, #ec4899, #f59e0b);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating animation for cards */
+    .float-card {
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .float-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Hero bounce animation */
+    .hero-text {
+      animation: bounceIn 2s ease infinite alternate;
+    }
+    @keyframes bounceIn {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Fade in animation for sections */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+    .fade-in.delay-1 { animation-delay: 0.3s; }
+    .fade-in.delay-2 { animation-delay: 0.6s; }
+    .fade-in.delay-3 { animation-delay: 0.9s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-white">
+
+  <!-- Navbar -->
+  <header class="bg-black/40 backdrop-blur-md fixed w-full top-0 z-50 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">🌍 Travel Guide</h1>
+      <nav class="space-x-6">
+        <a href="#home" class="hover:text-yellow-300 transition">Home</a>
+        <a href="#destinations" class="hover:text-yellow-300 transition">Destinations</a>
+        <a href="#tips" class="hover:text-yellow-300 transition">Tips</a>
+        <a href="#contact" class="hover:text-yellow-300 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center text-center">
+    <div class="bg-black/40 backdrop-blur-lg p-10 rounded-2xl shadow-xl hero-text">
+      <h2 class="text-5xl font-extrabold mb-4">Discover Beautiful Places</h2>
+      <p class="text-lg">Your adventure begins here!</p>
+    </div>
+    <img src="images/travel.jpg" alt="Travel Hero" class="absolute inset-0 w-full h-full object-cover -z-10">
+  </section>
+
+  <!-- Destinations Section -->
+  <section id="destinations" class="py-20 text-center">
+    <h2 class="text-4xl font-bold mb-12 fade-in">Top Destinations</h2>
+    <div class="flex flex-wrap justify-center gap-8">
+      <div class="backdrop-blur-lg bg-white/20 border border-white/30 rounded-xl shadow-lg p-6 w-72 float-card fade-in delay-1">
+        <img src="images/paris.jpg" alt="Paris" class="w-full h-44 object-cover rounded-lg mb-4 hover:scale-105 transition">
+        <h3 class="text-2xl font-semibold">Paris, France</h3>
+        <p class="text-gray-200">The city of love, lights, and culture.</p>
+      </div>
+      <div class="backdrop-blur-lg bg-white/20 border border-white/30 rounded-xl shadow-lg p-6 w-72 float-card fade-in delay-2">
+        <img src="images/tokyo.jpg" alt="Tokyo" class="w-full h-44 object-cover rounded-lg mb-4 hover:scale-105 transition">
+        <h3 class="text-2xl font-semibold">Tokyo, Japan</h3>
+        <p class="text-gray-200">Where tradition meets modern life.</p>
+      </div>
+      <div class="backdrop-blur-lg bg-white/20 border border-white/30 rounded-xl shadow-lg p-6 w-72 float-card fade-in delay-3">
+        <img src="images/maldives.jpg" alt="Maldives" class="w-full h-44 object-cover rounded-lg mb-4 hover:scale-105 transition">
+        <h3 class="text-2xl font-semibold">Maldives</h3>
+        <p class="text-gray-200">Crystal clear water and beautiful beaches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Tips Section -->
+  <section id="tips" class="py-20">
+    <h2 class="text-4xl font-bold text-center mb-8 fade-in">Travel Tips</h2>
+    <ul class="max-w-xl mx-auto space-y-4 text-lg backdrop-blur-lg bg-white/20 p-6 rounded-xl shadow-lg fade-in delay-1">
+      <li>✅ Pack light but smart</li>
+      <li>✅ Keep your passport & documents safe</li>
+      <li>✅ Learn basic phrases of the local language</li>
+      <li>✅ Try local food but be cautious</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section with Image + Map -->
+  <section id="contact" class="py-20 text-center">
+    <h2 class="text-4xl font-bold mb-6 fade-in">Contact Us</h2>
+
+    <!-- Form -->
+    <form class="max-w-lg mx-auto bg-white/20 backdrop-blur-lg p-6 rounded-xl shadow-md space-y-4 mb-10 fade-in delay-1">
+      <input type="text" placeholder="Your Name" required class="w-full p-3 border rounded-md text-black">
+      <input type="email" placeholder="Your Email" required class="w-full p-3 border rounded-md text-black">
+      <textarea placeholder="Message" class="w-full p-3 border rounded-md text-black"></textarea>
+      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition">Send</button>
+    </form>
+
+    <!-- Location Image + Map Side by Side -->
+    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto fade-in delay-2">
+     <src="https://maps.app.goo.gl/tUrsYVvNJ3vXd8qM6" alt="Our Location" class="rounded-xl shadow-lg hover:scale-105 transition">
+      <iframe 
+        class="w-full h-72 rounded-lg shadow-lg"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31514.162205171925!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670a1f3e3f1%3A0x5f0b8b28d9ec7d7c!2sBangalore%20City!5e0!3m2!1sen!2sin!4v1632937429309!5m2!1sen!2sin" 
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black/40 backdrop-blur-md text-white text-center p-4">
+    <p>© 2025 Travel Guide, All rights reserved
+        karthiban3333@gmail.com
+    </p>
+  </footer>
+
+  <script>
+    // Form submit
+    document.querySelector("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thanks for contacting us! We'll get back to you soon.");
+    });
+  </script>
+</body>
+</html>
